@@ -15,7 +15,7 @@ export async function GET(
     }
 
     const { data, error } = await supabase
-      .from("projects")
+      .from("pricemap_projects")
       .select("*")
       .eq("id", id)
       .eq("user_id", user.id)
@@ -50,7 +50,7 @@ export async function PATCH(
     const body = await request.json();
 
     const { data, error } = await supabase
-      .from("projects")
+      .from("pricemap_projects")
       .update({
         ...body,
         updated_at: new Date().toISOString(),
@@ -85,7 +85,7 @@ export async function DELETE(
     }
 
     const { error } = await supabase
-      .from("projects")
+      .from("pricemap_projects")
       .delete()
       .eq("id", id)
       .eq("user_id", user.id);

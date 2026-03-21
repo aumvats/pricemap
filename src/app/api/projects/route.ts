@@ -11,7 +11,7 @@ export async function GET() {
     }
 
     const { data, error } = await supabase
-      .from("projects")
+      .from("pricemap_projects")
       .select("*")
       .eq("user_id", user.id)
       .order("updated_at", { ascending: false });
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
 
     // Check free tier limit (1 project)
     const { data: profile } = await supabase
-      .from("profiles")
+      .from("pricemap_profiles")
       .select("plan")
       .eq("id", user.id)
       .single();
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
     const plan = profile?.plan || "free";
 
     const { count } = await supabase
-      .from("projects")
+      .from("pricemap_projects")
       .select("*", { count: "exact", head: true })
       .eq("user_id", user.id);
 
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json();
     const { data, error } = await supabase
-      .from("projects")
+      .from("pricemap_projects")
       .insert({
         user_id: user.id,
         name: body.name || "My Product",

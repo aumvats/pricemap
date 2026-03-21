@@ -24,7 +24,7 @@ export async function GET(
 
     // Check plan — free users cannot export
     const { data: profile } = await supabase
-      .from("profiles")
+      .from("pricemap_profiles")
       .select("plan")
       .eq("id", user.id)
       .single();
@@ -37,7 +37,7 @@ export async function GET(
     }
 
     const { data: project, error } = await supabase
-      .from("projects")
+      .from("pricemap_projects")
       .select("*")
       .eq("id", id)
       .eq("user_id", user.id)

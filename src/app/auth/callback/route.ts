@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
 
   if (user) {
     // ignoreDuplicates prevents overwriting an existing plan (e.g., "pro") on re-login
-    await supabase.from("profiles").upsert(
+    await supabase.from("pricemap_profiles").upsert(
       {
         id: user.id,
         email: user.email,
